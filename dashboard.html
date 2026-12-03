@@ -1,0 +1,8 @@
+<?php if (array_filter($pasos, fn($x) => !$x[2])): ?>
+<div class="card mb-3"><div class="card-body"><h2 class="h5">Para empezar</h2><ul class="documentos"><?php foreach ($pasos as [$p, $t, $ok]): ?><li><a href="<?= url($p) ?>"><i class="bi bi-<?= $ok ? 'check-circle-fill' : 'circle' ?>"></i><span><b><?= e($t) ?></b><small><?= $ok ? 'Listo' : 'Pendiente' ?></small></span><i class="bi bi-chevron-right"></i></a></li><?php endforeach ?></ul></div></div>
+<?php endif ?>
+<div class="row g-3">
+<?php foreach ($datos as $t => $v): ?>
+  <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-secondary"><?= e($t) ?></div><div class="numero"><?= e($v) ?></div></div></div></div>
+<?php endforeach ?>
+</div>
